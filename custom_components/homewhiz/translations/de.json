@@ -394,7 +394,7 @@
         "name": "Programm",
         "state": {
           "program_cottons": "Baumwolle",
-          "program_cottons_eco": "Baumwolle Eco",
+          "program_cottons_eco": "Baumwolle - Öko",
           "program_synthetics": "Synthetik",
           "program_mix": "Mischwäsche",
           "program_woolprotect": "Wolle",
@@ -858,7 +858,7 @@
         "name": "Programm",
         "state": {
           "program_cottons": "Baumwolle",
-          "program_cottons_eco": "Baumwolle Eco",
+          "program_cottons_eco": "Baumwolle - Öko",
           "program_synthetics": "Synthetik",
           "program_mix": "Mischwäsche",
           "program_woolprotect": "Wolle",
