@@ -43,7 +43,7 @@ repos:
   - id: mypy
     additional_dependencies:
     - aiohttp
-    - homeassistant==2026.11.2
+    - homeassistant==2026.11.3
     - types-awscrt
     - voluptuous-stubs
     - dacite
