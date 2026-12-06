@@ -56,6 +56,18 @@ You can also open HomeWhiz in the Marketplace with this button:
 
 **A constant internet connection is required.**
 
+### 🏠 Wi-Fi, local network (air conditioners)
+
+Some HomeWhiz Wi-Fi modules, confirmed on Arçelik/Beko air conditioner Wi-Fi kits, also accept connections on the local network (TCP port 1906, plain JSON, no TLS or password). With these the integration can skip the cloud:
+
+- Set the device up with the **Cloud** connection type as above. The cloud login is still needed once, to fetch the device mapping.
+- Give the Wi-Fi module a fixed IP address (a DHCP reservation in your router).
+- Go to **Settings** → **Devices & Services** → **HomeWhiz** → the device → **Configure**, and enter that IP address.
+
+The entry reloads and then reads and writes the appliance over the LAN only. Clear the field to go back to the cloud.
+
+To check if your module supports it, run `nmap -p 1906 <module-ip>`: the port must be `open`. Washing machine and dryer modules tested so far do not open it; use Bluetooth for those.
+
 ## Supported device types
 
 | Device | Status | Notes |

@@ -21,7 +21,8 @@ from .appliance_controls import forget_controls
 from .bluetooth import HomewhizBluetoothUpdateCoordinator
 from .cloud import HomewhizCloudUpdateCoordinator
 from .config_flow import CloudConfig
-from .const import CONF_BT_RECONNECT_INTERVAL, DOMAIN, PLATFORMS
+from .const import CONF_BT_RECONNECT_INTERVAL, CONF_LOCAL_HOST, DOMAIN, PLATFORMS
+from .local import HomewhizLocalUpdateCoordinator
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
 
@@ -35,6 +36,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             "Please configure the integration again"
         )
     if entry.data["cloud_config"] is not None:
+        if local_host := entry.options.get(CONF_LOCAL_HOST):
+            return await setup_local(local_host, entry, hass)
         return await setup_cloud(entry, hass)
     return await setup_bluetooth(address, entry, hass)
 
@@ -118,6 +121,17 @@ async def setup_cloud(entry: ConfigEntry, hass: HomeAssistant) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_create_task(hass, coordinator.connect())
     _LOGGER.info("Setup cloud connection successfully")
+    return True
+
+
+async def setup_local(host: str, entry: ConfigEntry, hass: HomeAssistant) -> bool:
+    """Talk to the Wi-Fi module over the LAN instead of the cloud."""
+    _LOGGER.info("Setting up local connection to %s", host)
+    coordinator = hass.data.setdefault(DOMAIN, {})[entry.entry_id] = (
+        HomewhizLocalUpdateCoordinator(hass, host, entry)
+    )
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await coordinator.connect()
     return True
 
 

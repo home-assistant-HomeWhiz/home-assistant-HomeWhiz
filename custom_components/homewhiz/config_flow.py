@@ -38,7 +38,7 @@ from .api import (
     login,
     make_id_exchange_request,
 )
-from .const import CONF_BT_RECONNECT_INTERVAL, DOMAIN
+from .const import CONF_BT_RECONNECT_INTERVAL, CONF_LOCAL_HOST, DOMAIN
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
 
@@ -299,13 +299,34 @@ class CloudOptionsFlowHandler(OptionsFlow):
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Manage the options."""
+        """Manage the options.
+
+        local_host switches a Wi-Fi appliance from the cloud to its LAN
+        socket (port 1906). Leaving it empty keeps the cloud connection.
+        """
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            host = (user_input.get(CONF_LOCAL_HOST) or "").strip()
+            options = {CONF_LOCAL_HOST: host} if host else {}
+            self.hass.config_entries.async_update_entry(
+                self.config_entry, options=options
+            )
+            await self.hass.config_entries.async_reload(self.config_entry.entry_id)
+            return self.async_create_entry(title="", data=options)
 
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema({}),  # type: ignore[arg-type]
+            data_schema=vol.Schema(  # type: ignore[arg-type]
+                {
+                    vol.Optional(
+                        CONF_LOCAL_HOST,
+                        description={
+                            "suggested_value": self.config_entry.options.get(
+                                CONF_LOCAL_HOST
+                            )
+                        },
+                    ): str,
+                }
+            ),
         )
 
 

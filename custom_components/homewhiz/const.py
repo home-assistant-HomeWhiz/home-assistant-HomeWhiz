@@ -13,3 +13,5 @@ PLATFORMS = [
 
 # Configuration
 CONF_BT_RECONNECT_INTERVAL = "bt_reconnect_interval"
+CONF_LOCAL_HOST = "local_host"
+LOCAL_DEFAULT_PORT = 1906

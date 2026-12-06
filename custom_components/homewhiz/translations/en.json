@@ -1787,7 +1787,8 @@
         "title": "Homewhiz Options",
         "description": "Allows for advanced configuration of the integration.",
         "data": {
-          "bt_reconnect_interval": "Interval at which to reconnect Bluetooth (in hours)"
+          "bt_reconnect_interval": "Interval at which to reconnect Bluetooth (in hours)",
+          "local_host": "Local IP address of the Wi-Fi module (LAN control, leave empty to use the cloud)"
         }
       }
     }
