@@ -6,12 +6,10 @@
 
 # HomeWhiz Integration for Home Assistant
 
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Integration-41BDF5?style=flat-square&logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/github/v/release/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&logo=github&color=41BDF5&logoColor=white)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/releases)
-
-[![HA installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.homewhiz.total&label=HA%20installs&color=41BDF5&style=flat-square&logo=home-assistant&logoColor=white)](https://analytics.home-assistant.io/)
-[![GitHub stars](https://img.shields.io/github/stars/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/stargazers)
-[![Open issues](https://img.shields.io/github/issues/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/issues)
+[![Version](https://img.shields.io/github/v/release/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&logo=github&color=007ec6&logoColor=white)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/releases)
+[![GitHub stars](https://img.shields.io/github/stars/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&color=007ec6)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/stargazers)
+[![GitHub downloads](https://img.shields.io/github/downloads/home-assistant-HomeWhiz/home-assistant-HomeWhiz/total?style=flat-square&color=007ec6)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/releases)
+[![Open issues](https://img.shields.io/github/issues/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&color=007ec6)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/issues)
 
 </div>
 
