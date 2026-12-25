@@ -9,7 +9,6 @@
 [![Version](https://img.shields.io/github/v/release/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&logo=github&color=007ec6&logoColor=white)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/releases)
 [![GitHub stars](https://img.shields.io/github/stars/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&color=007ec6)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/stargazers)
 [![GitHub downloads](https://img.shields.io/github/downloads/home-assistant-HomeWhiz/home-assistant-HomeWhiz/total?style=flat-square&color=007ec6)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/releases)
-[![Open issues](https://img.shields.io/github/issues/home-assistant-HomeWhiz/home-assistant-HomeWhiz?style=flat-square&color=007ec6)](https://github.com/home-assistant-HomeWhiz/home-assistant-HomeWhiz/issues)
 
 </div>
 
