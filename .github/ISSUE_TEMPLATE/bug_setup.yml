@@ -1,6 +1,5 @@
 name: Setup issue
 description: Report a problem while adding or configuring HomeWhiz.
-labels: [bug]
 body:
 - type: markdown
   attributes:

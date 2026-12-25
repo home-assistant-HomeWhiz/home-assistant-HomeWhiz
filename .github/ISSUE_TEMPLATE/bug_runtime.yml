@@ -1,6 +1,5 @@
 name: Runtime issue
 description: Report a problem with a configured HomeWhiz device or entity.
-labels: [bug]
 body:
 - type: markdown
   attributes:
