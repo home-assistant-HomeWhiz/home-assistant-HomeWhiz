@@ -1,6 +1,5 @@
 name: Feature request
 description: Request support for a device, entity, value, or command.
-labels: [feature request]
 body:
 - type: textarea
   id: feature
