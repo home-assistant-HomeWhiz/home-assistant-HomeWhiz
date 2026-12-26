@@ -164,3 +164,6 @@ ignore = [
   # Temporarily disabled
   "TRY002",
 ]
+
+[tool.mypy]
+disallow_untyped_defs = true
