@@ -1624,6 +1624,9 @@
           "off": "OK",
           "on": "Voll"
         }
+      },
+      "fridge_door": {
+        "name": "Kühlraumtür"
       }
     },
     "climate": {

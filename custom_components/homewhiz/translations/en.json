@@ -1756,6 +1756,9 @@
           "off": "No",
           "on": "Yes"
         }
+      },
+      "fridge_door": {
+        "name": "Fridge Door"
       }
     },
     "climate": {
