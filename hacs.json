@@ -3,6 +3,5 @@
   "render_readme": true,
   "zip_release": true,
   "filename": "homewhiz.zip",
-  "hacs": "2.0.5",
   "homeassistant": "2026.4.4"
 }
