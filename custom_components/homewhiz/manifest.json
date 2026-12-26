@@ -7,6 +7,9 @@
       "local_name": "HwZ*"
     }
   ],
+  "categories": [
+    "appliances_cleaning"
+  ],
   "codeowners": [
     "@rowysock",
     "@TechHummel",
