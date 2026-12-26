@@ -25,6 +25,8 @@ from .appliance_controls import (
     StateAwareRemainingTimeControl,
     SummedTimestampControl,
     TimeControl,
+    WriteEnumControl,
+    WriteNumericControl,
     generate_controls_from_config,
 )
 from .config_flow import EntryData
@@ -46,11 +48,26 @@ INSTANT_CONSUMPTION_KEY = "air_conditioner_instant_consumption"
 # same key with a real unit is left alone, matching the factor fix.
 INSTANT_CONSUMPTION_BOGUS_UNIT = "hw"
 
+# Drying time of the dryer's timed programme, reported as a bare number.
+DRYING_TIME_KEY = "dryer_duration"
+
 # If the coordinator hasn't pushed an update for longer than this, we don't
 # trust the "constant power over the gap" assumption (e.g. HA was down, or
 # the appliance dropped offline) - skip integrating that particular gap
 # instead of risking a bogus energy spike/dip on the Energy dashboard.
 MAX_INTEGRATION_GAP_HOURS = 1.0
+
+
+def _is_redundant_select_copy(control: Control) -> bool:
+    """Whether a select already shows this value.
+
+    State and programs are left out, they are the useful ones for history.
+    """
+    return (
+        isinstance(control, (WriteEnumControl, WriteNumericControl))
+        and control.key != "state"
+        and not control.key.endswith("program")
+    )
 
 
 class HomeWhizSensorEntity(HomeWhizEntity, SensorEntity):
@@ -68,6 +85,10 @@ class HomeWhizSensorEntity(HomeWhizEntity, SensorEntity):
     ):
         super().__init__(coordinator, device_name, control.key, data)
         self._control = control
+        # Only applies to new entities, existing ones keep their setting.
+        self._attr_entity_registry_enabled_default = not _is_redundant_select_copy(
+            control
+        )
         if isinstance(control, (TimeControl, StateAwareRemainingTimeControl)):
             self._attr_icon = "mdi:clock-outline"
             self._attr_native_unit_of_measurement = "min"
@@ -83,6 +104,9 @@ class HomeWhizSensorEntity(HomeWhizEntity, SensorEntity):
             self._attr_native_unit_of_measurement = "kW"
             self._attr_device_class = SensorDeviceClass.POWER
             self._attr_state_class = SensorStateClass.MEASUREMENT
+        elif isinstance(control, NumericControl) and control.key == DRYING_TIME_KEY:
+            self._attr_native_unit_of_measurement = "min"
+            self._attr_device_class = SensorDeviceClass.DURATION
         elif isinstance(control, SummedTimestampControl):
             self._attr_icon = "mdi:camera-timer"
             self._attr_device_class = SensorDeviceClass.TIMESTAMP
