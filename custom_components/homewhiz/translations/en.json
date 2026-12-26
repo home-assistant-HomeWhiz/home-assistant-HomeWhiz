@@ -282,40 +282,40 @@
         "name": "Key Lock"
       },
       "zone_1_program": {
-        "name": "Zone 1 Program"
+        "name": "Front Left Program"
       },
       "zone_1_hob_predefined_program": {
-        "name": "Zone 1 Predefined Program"
+        "name": "Front Left Predefined Program"
       },
       "zone_1_hob_heater_level": {
-        "name": "Zone 1 Heater Level"
+        "name": "Front Left Heater Level"
       },
       "zone_2_program": {
-        "name": "Zone 2 Program"
+        "name": "Rear Left Program"
       },
       "zone_2_hob_predefined_program": {
-        "name": "Zone 2 Predefined Program"
+        "name": "Rear Left Predefined Program"
       },
       "zone_2_hob_heater_level": {
-        "name": "Zone 2 Heater Level"
+        "name": "Rear Left Heater Level"
       },
       "zone_3_program": {
-        "name": "Zone 3 Program"
+        "name": "Front Right Program"
       },
       "zone_3_hob_predefined_program": {
-        "name": "Zone 3 Predefined Program"
+        "name": "Front Right Predefined Program"
       },
       "zone_3_hob_heater_level": {
-        "name": "Zone 3 Heater Level"
+        "name": "Front Right Heater Level"
       },
       "zone_4_program": {
-        "name": "Zone 4 Program"
+        "name": "Rear Right Program"
       },
       "zone_4_hob_predefined_program": {
-        "name": "Zone 4 Predefined Program"
+        "name": "Rear Right Predefined Program"
       },
       "zone_4_hob_heater_level": {
-        "name": "Zone 4 Heater Level"
+        "name": "Rear Right Heater Level"
       },
       "dishwasher_program": {
         "name": "Programme",
@@ -1077,40 +1077,40 @@
         }
       },
       "zone_1_zone_extended": {
-        "name": "Zone 1 Extension"
+        "name": "Front Left Extension"
       },
       "zone_1_cooking_state": {
-        "name": "Zone 1 Cooking State"
+        "name": "Front Left Cooking State"
       },
       "zone_1_duration": {
-        "name": "Zone 1 Duration"
+        "name": "Front Left Duration"
       },
       "zone_2_zone_extended": {
-        "name": "Zone 2 Extension"
+        "name": "Rear Left Extension"
       },
       "zone_2_cooking_state": {
-        "name": "Zone 2 Cooking State"
+        "name": "Rear Left Cooking State"
       },
       "zone_2_duration": {
-        "name": "Zone 2 Duration"
+        "name": "Rear Left Duration"
       },
       "zone_3_zone_extended": {
-        "name": "Zone 3 Extension"
+        "name": "Front Right Extension"
       },
       "zone_3_cooking_state": {
-        "name": "Zone 3 Cooking State"
+        "name": "Front Right Cooking State"
       },
       "zone_3_duration": {
-        "name": "Zone 3 Duration"
+        "name": "Front Right Duration"
       },
       "zone_4_zone_extended": {
-        "name": "Zone 4 Extension"
+        "name": "Rear Right Extension"
       },
       "zone_4_cooking_state": {
-        "name": "Zone 4 Cooking State"
+        "name": "Rear Right Cooking State"
       },
       "zone_4_duration": {
-        "name": "Zone 4 Duration"
+        "name": "Rear Right Duration"
       },
       "dishwasher_traywash": {
         "name": "Tray Wash"
@@ -1443,40 +1443,40 @@
         "name": "Detergent Type"
       },
       "zone_1_hob_heater_level": {
-        "name": "Zone 1 Heater Level"
+        "name": "Front Left Heater Level"
       },
       "zone_1_hob_predefined_program": {
-        "name": "Zone 1 Predefined Program"
+        "name": "Front Left Predefined Program"
       },
       "zone_1_program": {
-        "name": "Zone 1 Program"
+        "name": "Front Left Program"
       },
       "zone_2_hob_heater_level": {
-        "name": "Zone 2 Heater Level"
+        "name": "Rear Left Heater Level"
       },
       "zone_2_hob_predefined_program": {
-        "name": "Zone 2 Predefined Program"
+        "name": "Rear Left Predefined Program"
       },
       "zone_2_program": {
-        "name": "Zone 2 Program"
+        "name": "Rear Left Program"
       },
       "zone_3_hob_heater_level": {
-        "name": "Zone 3 Heater Level"
+        "name": "Front Right Heater Level"
       },
       "zone_3_hob_predefined_program": {
-        "name": "Zone 3 Predefined Program"
+        "name": "Front Right Predefined Program"
       },
       "zone_3_program": {
-        "name": "Zone 3 Program"
+        "name": "Front Right Program"
       },
       "zone_4_hob_heater_level": {
-        "name": "Zone 4 Heater Level"
+        "name": "Rear Right Heater Level"
       },
       "zone_4_hob_predefined_program": {
-        "name": "Zone 4 Predefined Program"
+        "name": "Rear Right Predefined Program"
       },
       "zone_4_program": {
-        "name": "Zone 4 Program"
+        "name": "Rear Right Program"
       }
     },
     "number": {
@@ -1638,28 +1638,44 @@
         }
       },
       "zone_1_hob_hot": {
-        "name": "Zone 1 Hot Surface"
+        "name": "Front Left Hot Surface"
       },
       "zone_1_hob_pan_info": {
-        "name": "Zone 1 Pan Detection"
+        "name": "Front Left Pan",
+        "state": {
+          "off": "Detected",
+          "on": "Missing"
+        }
       },
       "zone_2_hob_hot": {
-        "name": "Zone 2 Hot Surface"
+        "name": "Rear Left Hot Surface"
       },
       "zone_2_hob_pan_info": {
-        "name": "Zone 2 Pan Detection"
+        "name": "Rear Left Pan",
+        "state": {
+          "off": "Detected",
+          "on": "Missing"
+        }
       },
       "zone_3_hob_hot": {
-        "name": "Zone 3 Hot Surface"
+        "name": "Front Right Hot Surface"
       },
       "zone_3_hob_pan_info": {
-        "name": "Zone 3 Pan Detection"
+        "name": "Front Right Pan",
+        "state": {
+          "off": "Detected",
+          "on": "Missing"
+        }
       },
       "zone_4_hob_hot": {
-        "name": "Zone 4 Hot Surface"
+        "name": "Rear Right Hot Surface"
       },
       "zone_4_hob_pan_info": {
-        "name": "Zone 4 Pan Detection"
+        "name": "Rear Right Pan",
+        "state": {
+          "off": "Detected",
+          "on": "Missing"
+        }
       },
       "fridge_warning_door_is_open": {
         "name": "Door is open",
@@ -1811,16 +1827,16 @@
         "name": "Dishwasher fastplus"
       },
       "zone_1_hob_flexi": {
-        "name": "Zone 1 FlexiZone"
+        "name": "Front Left FlexiZone"
       },
       "zone_2_hob_flexi": {
-        "name": "Zone 2 FlexiZone"
+        "name": "Rear Left FlexiZone"
       },
       "zone_3_hob_flexi": {
-        "name": "Zone 3 FlexiZone"
+        "name": "Front Right FlexiZone"
       },
       "zone_4_hob_flexi": {
-        "name": "Zone 4 FlexiZone"
+        "name": "Rear Right FlexiZone"
       },
       "dishwasher_steamgloss": {
         "name": "Steamgloss"

@@ -282,40 +282,40 @@
         "name": "Tuş Kilidi"
       },
       "zone_1_program": {
-        "name": "Bölge 1 Programı"
+        "name": "Ön Sol Programı"
       },
       "zone_1_hob_predefined_program": {
-        "name": "Bölge 1 Hazır Program"
+        "name": "Ön Sol Hazır Program"
       },
       "zone_1_hob_heater_level": {
-        "name": "Bölge 1 Isıtma Seviyesi"
+        "name": "Ön Sol Isıtma Seviyesi"
       },
       "zone_2_program": {
-        "name": "Bölge 2 Programı"
+        "name": "Arka Sol Programı"
       },
       "zone_2_hob_predefined_program": {
-        "name": "Bölge 2 Hazır Program"
+        "name": "Arka Sol Hazır Program"
       },
       "zone_2_hob_heater_level": {
-        "name": "Bölge 2 Isıtma Seviyesi"
+        "name": "Arka Sol Isıtma Seviyesi"
       },
       "zone_3_program": {
-        "name": "Bölge 3 Programı"
+        "name": "Ön Sağ Programı"
       },
       "zone_3_hob_predefined_program": {
-        "name": "Bölge 3 Hazır Program"
+        "name": "Ön Sağ Hazır Program"
       },
       "zone_3_hob_heater_level": {
-        "name": "Bölge 3 Isıtma Seviyesi"
+        "name": "Ön Sağ Isıtma Seviyesi"
       },
       "zone_4_program": {
-        "name": "Bölge 4 Programı"
+        "name": "Arka Sağ Programı"
       },
       "zone_4_hob_predefined_program": {
-        "name": "Bölge 4 Hazır Program"
+        "name": "Arka Sağ Hazır Program"
       },
       "zone_4_hob_heater_level": {
-        "name": "Bölge 4 Isıtma Seviyesi"
+        "name": "Arka Sağ Isıtma Seviyesi"
       },
       "dishwasher_program": {
         "name": "Program",
@@ -1026,40 +1026,40 @@
         }
       },
       "zone_1_zone_extended": {
-        "name": "Bölge 1 Genişletme"
+        "name": "Ön Sol Genişletme"
       },
       "zone_1_cooking_state": {
-        "name": "Bölge 1 Pişirme Durumu"
+        "name": "Ön Sol Pişirme Durumu"
       },
       "zone_1_duration": {
-        "name": "Bölge 1 Süre"
+        "name": "Ön Sol Süre"
       },
       "zone_2_zone_extended": {
-        "name": "Bölge 2 Genişletme"
+        "name": "Arka Sol Genişletme"
       },
       "zone_2_cooking_state": {
-        "name": "Bölge 2 Pişirme Durumu"
+        "name": "Arka Sol Pişirme Durumu"
       },
       "zone_2_duration": {
-        "name": "Bölge 2 Süre"
+        "name": "Arka Sol Süre"
       },
       "zone_3_zone_extended": {
-        "name": "Bölge 3 Genişletme"
+        "name": "Ön Sağ Genişletme"
       },
       "zone_3_cooking_state": {
-        "name": "Bölge 3 Pişirme Durumu"
+        "name": "Ön Sağ Pişirme Durumu"
       },
       "zone_3_duration": {
-        "name": "Bölge 3 Süre"
+        "name": "Ön Sağ Süre"
       },
       "zone_4_zone_extended": {
-        "name": "Bölge 4 Genişletme"
+        "name": "Arka Sağ Genişletme"
       },
       "zone_4_cooking_state": {
-        "name": "Bölge 4 Pişirme Durumu"
+        "name": "Arka Sağ Pişirme Durumu"
       },
       "zone_4_duration": {
-        "name": "Bölge 4 Süre"
+        "name": "Arka Sağ Süre"
       },
       "dishwasher_traywash": {
         "name": "Tepsi Yıkama"
@@ -1409,28 +1409,44 @@
         "name": "Sıvı/Jel Deterjan Az"
       },
       "zone_1_hob_hot": {
-        "name": "Bölge 1 Sıcak Yüzey"
+        "name": "Ön Sol Sıcak Yüzey"
       },
       "zone_1_hob_pan_info": {
-        "name": "Bölge 1 Tencere Algılama"
+        "name": "Ön Sol Tencere",
+        "state": {
+          "off": "Algılandı",
+          "on": "Yok"
+        }
       },
       "zone_2_hob_hot": {
-        "name": "Bölge 2 Sıcak Yüzey"
+        "name": "Arka Sol Sıcak Yüzey"
       },
       "zone_2_hob_pan_info": {
-        "name": "Bölge 2 Tencere Algılama"
+        "name": "Arka Sol Tencere",
+        "state": {
+          "off": "Algılandı",
+          "on": "Yok"
+        }
       },
       "zone_3_hob_hot": {
-        "name": "Bölge 3 Sıcak Yüzey"
+        "name": "Ön Sağ Sıcak Yüzey"
       },
       "zone_3_hob_pan_info": {
-        "name": "Bölge 3 Tencere Algılama"
+        "name": "Ön Sağ Tencere",
+        "state": {
+          "off": "Algılandı",
+          "on": "Yok"
+        }
       },
       "zone_4_hob_hot": {
-        "name": "Bölge 4 Sıcak Yüzey"
+        "name": "Arka Sağ Sıcak Yüzey"
       },
       "zone_4_hob_pan_info": {
-        "name": "Bölge 4 Tencere Algılama"
+        "name": "Arka Sağ Tencere",
+        "state": {
+          "off": "Algılandı",
+          "on": "Yok"
+        }
       },
       "fridge_warning_door_is_open": {
         "name": "Kapı açık"
@@ -1514,16 +1530,16 @@
         "name": "Fast+"
       },
       "zone_1_hob_flexi": {
-        "name": "Bölge 1 FlexiZone"
+        "name": "Ön Sol FlexiZone"
       },
       "zone_2_hob_flexi": {
-        "name": "Bölge 2 FlexiZone"
+        "name": "Arka Sol FlexiZone"
       },
       "zone_3_hob_flexi": {
-        "name": "Bölge 3 FlexiZone"
+        "name": "Ön Sağ FlexiZone"
       },
       "zone_4_hob_flexi": {
-        "name": "Bölge 4 FlexiZone"
+        "name": "Arka Sağ FlexiZone"
       },
       "dishwasher_steamgloss": {
         "name": "Buharlı Parlatma"
