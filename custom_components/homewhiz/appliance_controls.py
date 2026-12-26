@@ -374,8 +374,9 @@ class BooleanCompareControl(BooleanControl):
 class BooleanBitmaskControl(BooleanControl):
     def __init__(self, key: str, read_index: int, bit: int):
         self.key = key
-        self.read_index = read_index
-        self.bit = bit
+        # Bits above 7 are in the bytes after read_index
+        self.read_index = read_index + bit // 8
+        self.bit = bit % 8
 
     def get_value(self, data: bytearray) -> bool:
         if self.read_index < len(data):

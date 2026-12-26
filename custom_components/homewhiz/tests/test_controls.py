@@ -11,6 +11,7 @@ from custom_components.homewhiz.appliance_config import (
     ApplianceFeatureBoundedOption,
 )
 from custom_components.homewhiz.appliance_controls import (
+    BooleanBitmaskControl,
     EnumControl,
     WriteBooleanControl,
     WriteEnumControl,
@@ -213,3 +214,48 @@ def test_same_key_controls_of_different_classes_are_preserved(
         ]
     finally:
         forget_controls(key)
+
+
+@pytest.mark.parametrize(
+    ("bit", "index", "mask"),
+    [(0, 1, 0x01), (7, 1, 0x80), (8, 2, 0x01), (15, 2, 0x80), (16, 3, 0x01)],
+)
+def test_warning_bit_is_read_from_its_byte(bit: int, index: int, mask: int) -> None:
+    control = BooleanBitmaskControl("warning", read_index=1, bit=bit)
+    data = bytearray(5)
+    data[index] = mask
+    assert control.get_value(data) is True
+
+    # Every other bit set, only the wanted one cleared
+    data = bytearray(b"\xff" * 5)
+    data[index] ^= mask
+    assert control.get_value(data) is False
+
+
+def test_warning_bit_outside_short_data_keeps_the_last_value() -> None:
+    control = BooleanBitmaskControl("warning", read_index=1, bit=8)
+    assert control.get_value(bytearray(b"\x00\xff")) is False
+    assert control.get_value(bytearray(b"\x00\x00\x01")) is True
+    assert control.get_value(bytearray(b"\x00\x00")) is True
+
+
+@pytest.mark.parametrize(
+    ("fixture", "key", "index"),
+    [
+        ("bauknecht-dryer.json", "dryer_warning_check_the_condenser_filter", 53),
+        ("example_oven_config.json", "oven_warning_error", 39),
+    ],
+)
+def test_warnings_above_bit_7_turn_on(fixture: str, key: str, index: int) -> None:
+    file_path = Path(__file__).parent / "fixtures" / fixture
+    with file_path.open() as file:
+        config = from_dict(ApplianceConfiguration, json.load(file))
+    controls = generate_controls_from_config(f"test_bits_{fixture}", config)
+    data = bytearray(100)
+    data[index] = 1
+    active = [
+        c.key
+        for c in controls
+        if isinstance(c, BooleanBitmaskControl) and c.get_value(data)
+    ]
+    assert active == [key]
