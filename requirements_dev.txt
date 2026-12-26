@@ -1,15 +1,13 @@
 homeassistant
+# Imported by the Home Assistant components we use, but not installed with it
 aiohasupervisor
+aiousbwatcher
+serialx
+# Requirements from manifest.json
+awsiotsdk
+bidict
 bleak
 bleak_retry_connector
 dacite
-aiohttp
-awsiotsdk
-bluetooth_adapters
-mergedeep
+pytest
 pre-commit
-bidict
-homeassistant-stubs
-types-awscrt
-voluptuous-stubs
-translate

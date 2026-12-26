@@ -4,7 +4,7 @@ from typing import Any
 
 # HA's typed async_show_form() expects probatio.schema.Schema since the
 # voluptuous-to-probatio migration; at runtime vol.Schema is probatio.Schema
-# via a shim, but mypy only sees the voluptuous-stubs type. Each data_schema=
+# via a shim, but mypy only sees the voluptuous type. Each data_schema=
 # below needs a type: ignore[arg-type] for that reason.
 import voluptuous as vol
 from homeassistant.components.bluetooth import (

@@ -61,8 +61,6 @@ You will be presented with a Welcome / Start screen, minimize the window for now
    `python3 -m pip install -r requirements_dev.txt` (using python3 -m instead of pip ensures that the same interpreter is used
    in the virtual environment should you have more than one version installed)
 
-   `python3 -m pip install -r requirements_test.txt`
-
 8. Install pre-commit with `pre-commit install`.\
    Pre-commit runs a series of automated checks before every commit to ensure a high and consistent code quality.
    You can also run pre-commit outside of commits with `pre-commit run --all-files`.
