@@ -1492,70 +1492,150 @@
         "name": "Remote control"
       },
       "dryer_warning_door_is_open": {
-        "name": "Door is open"
+        "name": "Door is open",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_warning_tankfull": {
-        "name": "Water tank full"
+        "name": "Water tank full",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_warning_check_the_filter": {
-        "name": "Check the filter"
+        "name": "Check the filter",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_warning_check_the_condenser_filter": {
-        "name": "Check the condenser filter"
+        "name": "Check the condenser filter",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_warning_drum_empty": {
-        "name": "Drum empty"
+        "name": "Drum empty warning",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_message_child_lock": {
         "name": "Child lock active"
       },
       "dryer_message_end_program": {
-        "name": "Programme complete"
+        "name": "Programme complete",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_message_anti_creasing": {
-        "name": "Anti-creasing active"
+        "name": "Anti-creasing active",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dryer_message_anti_creasing_finished": {
-        "name": "Anti-creasing finished"
+        "name": "Anti-creasing finished",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_door_is_open": {
-        "name": "Door is open"
+        "name": "Door is open",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_no_water": {
-        "name": "No water"
+        "name": "No water",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_security": {
         "name": "Safety"
       },
       "oven_warning_door_is_open": {
-        "name": "Door is open"
+        "name": "Door is open",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "oven_warning_door_locked": {
-        "name": "Door locked"
+        "name": "Door locked",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "oven_warning_error": {
-        "name": "An unexpected error has occurred in the product. Please check the user manual."
+        "name": "An unexpected error has occurred in the product. Please check the user manual.",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_warning_no_rinse_aid": {
-        "name": "No rinse aid"
+        "name": "No rinse aid",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_warning_no_salt": {
-        "name": "No salt"
+        "name": "No salt",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_warning_no_water": {
-        "name": "No water"
+        "name": "No water",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_warning_check_the_filter": {
-        "name": "Check the filter"
+        "name": "Check the filter",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_warning_door_is_open": {
-        "name": "Door is open"
+        "name": "Door is open",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_warning_call_service": {
-        "name": "Call service"
+        "name": "Call service",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "dishwasher_liquid_detergent_low": {
-        "name": "Liquid Detergent Low"
+        "name": "Liquid Detergent Low",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "zone_1_hob_hot": {
         "name": "Zone 1 Hot Surface"
@@ -1582,40 +1662,84 @@
         "name": "Zone 4 Pan Detection"
       },
       "fridge_warning_door_is_open": {
-        "name": "Door is open"
+        "name": "Door is open",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "fridge_warning_high_temperature": {
-        "name": "High temperature"
+        "name": "High temperature",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_low_detergent": {
-        "name": "Low detergent"
+        "name": "Low detergent",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_low_softener": {
-        "name": "Low softener"
+        "name": "Low softener",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "hood_filter_full": {
-        "name": "Filter full"
+        "name": "Filter full",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "oven_warning_probe_is_detached": {
-        "name": "Probe Is Detached"
+        "name": "Probe Is Detached",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "oven_warning_pyro_cleaning": {
         "name": "Pyrolytic Cleaning"
       },
       "washer_warning_liquid_detergent_pumping": {
-        "name": "Detergent Is Being Pumped"
+        "name": "Detergent Is Being Pumped",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_no_liquid_detergent": {
-        "name": "Add Liquid Detergent"
+        "name": "Add Liquid Detergent",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_no_powder_detergent": {
-        "name": "Select Powder Detergent"
+        "name": "Select Powder Detergent",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_no_softener": {
-        "name": "Add Softener"
+        "name": "Add Softener",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       },
       "washer_warning_pop_up": {
-        "name": "Programme Cannot Start/Stopped"
+        "name": "Programme Cannot Start/Stopped",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        }
       }
     },
     "climate": {

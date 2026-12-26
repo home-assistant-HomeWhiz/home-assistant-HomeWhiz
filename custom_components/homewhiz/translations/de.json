@@ -76,7 +76,7 @@
           "program_mini_mini14": "Xpress",
           "program_wool_handwash": "Wolle/Handwäsche",
           "program_delicates": "Feinwäsche",
-          "program_spin_pump": "Spin+Drain",
+          "program_spin_pump": "Schleudern + Abpumpen",
           "program_rinsing": "Spülen",
           "program_darkwash": "Dunkel (Jeans)",
           "program_outdoor_sports_goretex": "Outdoor/Sport",
@@ -128,17 +128,17 @@
         "name": "Schleudern",
         "state": {
           "spin_no_spin": "Nicht schleudern",
-          "600rpm": "600 U/m",
-          "800rpm": "800 U/m",
-          "1000rpm": "1000 U/m",
-          "1200rpm": "1200 U/m",
+          "600rpm": "600 U/min",
+          "800rpm": "800 U/min",
+          "1000rpm": "1000 U/min",
+          "1200rpm": "1200 U/min",
           "spin_rinse_hold": "Spülstopp",
-          "spin_600": "600 U/m",
-          "spin_800": "800 U/m",
-          "spin_1000": "1000 U/m",
-          "spin_1200": "1200 U/m",
-          "spin_1400": "1400 U/m",
-          "1400rpm": "1400 U/m"
+          "spin_600": "600 U/min",
+          "spin_800": "800 U/min",
+          "spin_1000": "1000 U/min",
+          "spin_1200": "1200 U/min",
+          "spin_1400": "1400 U/min",
+          "1400rpm": "1400 U/min"
         }
       },
       "washer_fast_plus": {
@@ -425,7 +425,7 @@
         }
       },
       "dryer_anti_creasing": {
-        "name": "Knitterschutz",
+        "name": "Knitterschutz-Dauer",
         "state": {
           "0": "Aus",
           "30": "30 min",
@@ -642,7 +642,7 @@
           "program_mini_mini14": "Xpress",
           "program_wool_handwash": "Wolle/Handwäsche",
           "program_delicates": "Feinwäsche",
-          "program_spin_pump": "Spin+Drain",
+          "program_spin_pump": "Schleudern + Abpumpen",
           "program_rinsing": "Spülen",
           "program_darkwash": "Dunkel (Jeans)",
           "program_outdoor_sports_goretex": "Outdoor/Sport",
@@ -694,17 +694,17 @@
         "name": "Schleudern",
         "state": {
           "spin_no_spin": "Nicht schleudern",
-          "600rpm": "600 U/m",
-          "800rpm": "800 U/m",
-          "1000rpm": "1000 U/m",
-          "1200rpm": "1200 U/m",
+          "600rpm": "600 U/min",
+          "800rpm": "800 U/min",
+          "1000rpm": "1000 U/min",
+          "1200rpm": "1200 U/min",
           "spin_rinse_hold": "Spülstopp",
-          "spin_600": "600 U/m",
-          "spin_800": "800 U/m",
-          "spin_1000": "1000 U/m",
-          "spin_1200": "1200 U/m",
-          "spin_1400": "1400 U/m",
-          "1400rpm": "1400 U/m"
+          "spin_600": "600 U/min",
+          "spin_800": "800 U/min",
+          "spin_1000": "1000 U/min",
+          "spin_1200": "1200 U/min",
+          "spin_1400": "1400 U/min",
+          "1400rpm": "1400 U/min"
         }
       },
       "washer_fast_plus": {
@@ -743,7 +743,7 @@
         }
       },
       "sub_state": {
-        "name": "Sub-Zustand",
+        "name": "Programmphase",
         "state": {
           "washer_substate_washing": "Waschen",
           "washer_substate_spin": "Schleudern",
@@ -889,7 +889,7 @@
         }
       },
       "dryer_anti_creasing": {
-        "name": "Knitterschutz",
+        "name": "Knitterschutz-Dauer",
         "state": {
           "0": "Aus",
           "30": "30 min",
@@ -1353,70 +1353,154 @@
         "name": "Fernbedienung"
       },
       "dryer_warning_door_is_open": {
-        "name": "Tür ist offen"
+        "name": "Tür",
+        "state": {
+          "off": "Geschlossen",
+          "on": "Offen"
+        }
       },
       "dryer_warning_tankfull": {
-        "name": "Wassertank voll"
+        "name": "Wassertank",
+        "state": {
+          "off": "OK",
+          "on": "Voll"
+        }
       },
       "dryer_warning_check_the_filter": {
-        "name": "Filter prüfen"
+        "name": "Flusenfilter",
+        "state": {
+          "off": "OK",
+          "on": "Prüfen"
+        }
       },
       "dryer_warning_check_the_condenser_filter": {
-        "name": "Kondensatorfilter prüfen"
+        "name": "Kondensatorfilter",
+        "state": {
+          "off": "OK",
+          "on": "Prüfen"
+        }
       },
       "dryer_warning_drum_empty": {
-        "name": "Trommel leer"
+        "name": "Beladung",
+        "state": {
+          "off": "OK",
+          "on": "Prüfen"
+        }
       },
       "dryer_message_child_lock": {
-        "name": "Kindersicherung aktiv"
+        "name": "Kindersicherung"
       },
       "dryer_message_end_program": {
-        "name": "Programmende"
+        "name": "Programm beendet",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "dryer_message_anti_creasing": {
-        "name": "Knitterschutz aktiv"
+        "name": "Knitterschutz läuft",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "dryer_message_anti_creasing_finished": {
-        "name": "Knitterschutz beendet"
+        "name": "Knitterschutz beendet",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "washer_warning_door_is_open": {
-        "name": "Die Tür ist offen"
+        "name": "Tür",
+        "state": {
+          "off": "Geschlossen",
+          "on": "Offen"
+        }
       },
       "washer_warning_no_water": {
-        "name": "Kein Wasser"
+        "name": "Wasserzulauf",
+        "state": {
+          "off": "OK",
+          "on": "Kein Wasser"
+        }
       },
       "washer_warning_security": {
-        "name": "Sicherheit"
+        "name": "Sicherheitswarnung",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "oven_warning_door_is_open": {
-        "name": "Die Tür ist offen"
+        "name": "Tür",
+        "state": {
+          "off": "Geschlossen",
+          "on": "Offen"
+        }
       },
       "oven_warning_door_locked": {
-        "name": "Tür versperrt"
+        "name": "Tür verriegelt",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "oven_warning_error": {
-        "name": "Beim Produkt ist ein unerwarteter Fehler aufgetreten. Bitte überprüfen Sie die Bedienungsanleitung."
+        "name": "Unerwarteter Fehler",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "dishwasher_warning_no_rinse_aid": {
-        "name": "Kein Klarspüler"
+        "name": "Klarspüler",
+        "state": {
+          "off": "OK",
+          "on": "Nachfüllen"
+        }
       },
       "dishwasher_warning_no_salt": {
-        "name": "Kein Salz"
+        "name": "Salz",
+        "state": {
+          "off": "OK",
+          "on": "Nachfüllen"
+        }
       },
       "dishwasher_warning_no_water": {
-        "name": "Kein Wasser"
+        "name": "Wasserzulauf",
+        "state": {
+          "off": "OK",
+          "on": "Kein Wasser"
+        }
       },
       "dishwasher_warning_check_the_filter": {
-        "name": "Filter überprüfen"
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Prüfen"
+        }
       },
       "dishwasher_warning_door_is_open": {
-        "name": "Die Tür ist offen"
+        "name": "Tür",
+        "state": {
+          "off": "Geschlossen",
+          "on": "Offen"
+        }
       },
       "dishwasher_warning_call_service": {
-        "name": "Service anrufen"
+        "name": "Service anrufen",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "dishwasher_liquid_detergent_low": {
-        "name": "Wenig Flüssigwaschmittel"
+        "name": "Flüssigwaschmittel",
+        "state": {
+          "off": "OK",
+          "on": "Niedrig"
+        }
       },
       "zone_1_hob_hot": {
         "name": "Zone 1 Heiße Oberfläche"
@@ -1443,19 +1527,84 @@
         "name": "Zone 4 Topferkennung"
       },
       "fridge_warning_door_is_open": {
-        "name": "Tür ist offen"
+        "name": "Tür",
+        "state": {
+          "off": "Geschlossen",
+          "on": "Offen"
+        }
       },
       "fridge_warning_high_temperature": {
-        "name": "Hohe Temperatur"
+        "name": "Temperatur zu hoch",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
       },
       "washer_warning_low_detergent": {
-        "name": "Wenig Waschmittel"
+        "name": "Waschmittelstand",
+        "state": {
+          "off": "OK",
+          "on": "Niedrig"
+        }
       },
       "washer_warning_low_softener": {
-        "name": "Wenig Weichspüler"
+        "name": "Weichspülerstand",
+        "state": {
+          "off": "OK",
+          "on": "Niedrig"
+        }
+      },
+      "washer_warning_no_liquid_detergent": {
+        "name": "Flüssigwaschmittel",
+        "state": {
+          "off": "OK",
+          "on": "Nachfüllen"
+        }
+      },
+      "washer_warning_no_powder_detergent": {
+        "name": "Pulverwaschmittel auswählen",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
+      },
+      "washer_warning_no_softener": {
+        "name": "Weichspüler",
+        "state": {
+          "off": "OK",
+          "on": "Nachfüllen"
+        }
+      },
+      "washer_warning_liquid_detergent_pumping": {
+        "name": "Waschmittel wird gepumpt",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
+      },
+      "washer_warning_pop_up": {
+        "name": "Programm kann nicht starten / gestoppt",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
+      },
+      "oven_warning_probe_is_detached": {
+        "name": "Temperaturfühler getrennt",
+        "state": {
+          "off": "Nein",
+          "on": "Ja"
+        }
+      },
+      "oven_warning_pyro_cleaning": {
+        "name": "Pyrolyse-Reinigung"
       },
       "hood_filter_full": {
-        "name": "Filter voll"
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Voll"
+        }
       }
     },
     "climate": {
