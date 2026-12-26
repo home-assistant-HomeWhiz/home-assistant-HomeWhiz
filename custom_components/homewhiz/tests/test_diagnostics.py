@@ -20,13 +20,12 @@ from homeassistant.components.diagnostics import (
     DownloadDiagnosticsView,
     _register_diagnostics_platform,
 )
-from homeassistant.components.http import KEY_HASS
 from homeassistant.config_entries import ConfigEntries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.http import KEY_AUTHENTICATED
+from homeassistant.helpers.http import KEY_AUTHENTICATED, KEY_HASS
 
 from custom_components import homewhiz
 from custom_components.homewhiz import diagnostics
