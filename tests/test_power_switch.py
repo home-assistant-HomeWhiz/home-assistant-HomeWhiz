@@ -40,7 +40,7 @@ from custom_components.homewhiz.switch import (
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
-INTEGRATION = Path(__file__).parent.parent
+INTEGRATION = Path(__file__).parent.parent / "custom_components" / "homewhiz"
 
 # Real diagnostics: Bauknecht dryer applianceType 5. The dishwasher fixture has
 # applianceType 3 only from the type table of the integration, no real
