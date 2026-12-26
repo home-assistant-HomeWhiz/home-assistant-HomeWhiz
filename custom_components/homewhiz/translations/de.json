@@ -810,10 +810,10 @@
         "name": "Verzögerter Endzeitpunkt"
       },
       "washer_duration": {
-        "name": "Dauer"
+        "name": "Programmdauer"
       },
       "washer_remaining": {
-        "name": "Verbleibend"
+        "name": "Restzeit"
       },
       "remote_control": {
         "name": "Fernbedienung"
@@ -994,14 +994,17 @@
       "dishwasher_water_hardness": {
         "name": "Wasserhärte"
       },
+      "dishwasher_variable_delay": {
+        "name": "Endzeit des Programms"
+      },
       "dishwasher_delay": {
         "name": "Endzeit des Programms"
       },
       "dishwasher_duration": {
-        "name": "Dauer"
+        "name": "Programmdauer"
       },
       "dishwasher_remaining": {
-        "name": "Verbleibende Zeit"
+        "name": "Restzeit"
       },
       "dishwasher_warning_no_rinse_aid": {
         "name": "Kein Klarspüler"

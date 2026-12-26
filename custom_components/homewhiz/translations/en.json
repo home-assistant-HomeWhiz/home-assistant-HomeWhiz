@@ -434,7 +434,7 @@
         }
       },
       "dryer_duration": {
-        "name": "Duration",
+        "name": "Drying Time",
         "state": {
           "10": "10 min",
           "20": "20 min",
@@ -854,10 +854,10 @@
         "name": "Delay End Time"
       },
       "washer_duration": {
-        "name": "Duration"
+        "name": "Programme Duration"
       },
       "washer_remaining": {
-        "name": "Remaining"
+        "name": "Remaining Time"
       },
       "remote_control": {
         "name": "Remote control"
@@ -942,13 +942,13 @@
         }
       },
       "dryer_duration": {
-        "name": "Duration"
+        "name": "Drying Time"
       },
       "dryer_lowtemp_mode": {
         "name": "Low Temperature Mode"
       },
       "variable_duration": {
-        "name": "Duration"
+        "name": "Programme Duration"
       },
       "setting_volume": {
         "name": "Volume",
@@ -990,7 +990,7 @@
         "name": "Cooking duration (Hour : Minute)"
       },
       "variable_remaining": {
-        "name": "Remaining"
+        "name": "Remaining Time"
       },
       "oven_warning_door_is_open": {
         "name": "Door is open"
@@ -1042,7 +1042,7 @@
         "name": "Programme End Time"
       },
       "dishwasher_duration": {
-        "name": "Duration"
+        "name": "Programme Duration"
       },
       "dishwasher_remaining": {
         "name": "Remaining Time"
