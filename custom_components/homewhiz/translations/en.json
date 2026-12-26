@@ -1485,6 +1485,9 @@
       }
     },
     "binary_sensor": {
+      "appliance_connection": {
+        "name": "Appliance connection"
+      },
       "remote_control": {
         "name": "Remote control"
       },

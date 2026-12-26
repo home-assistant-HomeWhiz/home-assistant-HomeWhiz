@@ -13,6 +13,7 @@ from dacite import from_dict
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.event import (
+    async_call_later,
     async_track_point_in_time,
     async_track_point_in_utc_time,
     async_track_time_interval,
@@ -24,6 +25,49 @@ from .const import DOMAIN
 from .homewhiz import Command, HomewhizCoordinator
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
+
+# How the state of a cloud appliance is read
+#
+# There are two different reads, and they answer different questions:
+#
+# 1. "$aws/things/<id>/shadow/get" returns the copy stored in the cloud
+#    (shadow/get/accepted). The appliance is not involved. The copy is only as
+#    new as the last time the appliance wrote it, which can be hours ago.
+# 2. {"type": "fread"} on "<id>/command" goes to the appliance itself. It
+#    writes its current state to the cloud, which arrives on
+#    shadow/update/accepted. Ids starting with "T" use "<id>/tuyacommand" and
+#    need the applianceId in the message.
+#
+# What the HomeWhiz app does (observed in the Android app 2.20.6.3):
+# - 0.5 s after subscribing it sends both reads.
+# - While it is open it repeats the fread every 20 s.
+# - Only a message on shadow/update/accepted makes an appliance "connected".
+#   An answer to shadow/get does not count.
+# - Without an answer within about 4 s after opening, or to one of the repeated
+#   reads, it shows the appliance as disconnected.
+# This is why Home Assistant used to catch up as soon as the app was opened.
+#
+# The "connected" field in the shadow is no substitute. It was seen as true
+# while the appliance had been offline for hours.
+#
+# Measured on a dryer that was switched off: every fread was followed by a
+# message from it, usually within 1.3 s and twice only after 18 to 20 s. Its
+# state did not change, and it also answers with remote control turned off.
+# With the power cut, shadow/get kept returning the last state, including
+# "remote control on", and the cloud sent nothing about the loss. Only the
+# missing answers showed it. After power returned, the dryer reported by itself.
+#
+# An appliance that does not answer is therefore shown as unavailable instead
+# of with its old values. No value is ever guessed: a hob that was hot does not
+# become cold because it stopped answering. Not known: whether every appliance
+# answers while it sleeps. One that does not is unavailable until it wakes up.
+
+# The app reads every 20 s but only while it is open, we read all day.
+POLL_INTERVAL = timedelta(minutes=1)
+# The app gives up after one missed answer. Allow for a lost message.
+MAX_UNANSWERED_READS = 3
+# Seconds between a command and the read, so the answer has the new state.
+READ_AFTER_COMMAND_DELAY = 3
 
 
 @dataclass
@@ -95,6 +139,10 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
         self._entry = entry
         self._is_tuya = self._appliance_id.startswith("T")
         self._update_timer_task: Callable | None = None
+        self._command_read_timer: Callable | None = None
+        self._unanswered_reads = 0
+        # None until the appliance answered or missed enough reads.
+        self.appliance_answers: bool | None = None
 
         super().__init__(hass, _LOGGER, name=DOMAIN)
 
@@ -175,6 +223,7 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
         # Brief settle time before the first read. The 0.5s is not backed
         # by a measurement, do not drop it untested.
         await asyncio.sleep(0.5)
+        await self.get_shadow()
         await self.force_read()
 
         # Cancelled when the entry unloads, so a reload does not leave the
@@ -190,12 +239,10 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
         if not self._update_timer_task:
             self._update_timer_task = async_track_time_interval(
                 hass=self.hass,
-                action=lambda _: self.hass.add_job(self.force_read()),
-                interval=timedelta(minutes=1),
+                action=self._poll,
+                interval=POLL_INTERVAL,
             )
             _LOGGER.debug("Set hass time interval update")
-
-        await self.get_shadow()
 
         return True
 
@@ -210,7 +257,7 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
             f"$aws/things/{self._appliance_id}/shadow/update/accepted",
             self._mqtt.QoS.AT_LEAST_ONCE,
             lambda topic, payload, dup, qos, retain, **kwargs: self.handle_notify(
-                payload
+                payload, topic
             ),
         )
 
@@ -218,7 +265,7 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
             f"$aws/things/{self._appliance_id}/shadow/get/accepted",
             self._mqtt.QoS.AT_LEAST_ONCE,
             lambda topic, payload, dup, qos, retain, **kwargs: self.handle_notify(
-                payload
+                payload, topic
             ),
         )
 
@@ -254,6 +301,7 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
         await self._subscribe_to_topics()
         # Same settle time as in connect().
         await asyncio.sleep(0.5)
+        await self.get_shadow()
         await self.force_read()
 
     @callback
@@ -296,7 +344,29 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
             _LOGGER.debug("%s attempted while MQTT disconnected: %s", action, e)
         self._is_connected = False
 
+    async def _poll(self, *args: Any) -> None:
+        """Read the stored copy and ask the appliance for its current state."""
+        await self.get_shadow()
+
+        if (
+            self._unanswered_reads >= MAX_UNANSWERED_READS
+            and self.appliance_answers is not False
+        ):
+            _LOGGER.debug("Appliance missed %s reads", self._unanswered_reads)
+            self.appliance_answers = False
+            self.async_update_listeners()
+
+        await self.force_read()
+
+    @callback
+    def _handle_appliance_message(self, data: bytearray) -> None:
+        """Handle a state that the appliance has just written itself."""
+        self._unanswered_reads = 0
+        self.appliance_answers = True
+        self.async_set_updated_data(data)
+
     async def force_read(self, *args: Any) -> None:
+        """Ask the appliance itself for its state."""
         from awscrt.exceptions import AwsCrtError  # noqa: PLC0415
 
         if self._connection is None or not self._is_connected:
@@ -306,15 +376,17 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
         _LOGGER.debug("Forcing read")
         suffix = "/tuyacommand" if self._is_tuya else "/command"
         force_read_cmd = {
-            "type": "fread" + suffix,
+            "type": "fread",
         }
 
         if self._is_tuya:
             force_read_cmd["applianceId"] = self._appliance_id
 
+        # Counted before sending, the answer resets it.
+        self._unanswered_reads += 1
         try:
             [publish, _] = self._connection.publish(
-                f"$aws/things/{self._appliance_id}/shadow/get",
+                self._appliance_id + suffix,
                 json.dumps(force_read_cmd),
                 qos=self._mqtt.QoS.AT_MOST_ONCE,
             )
@@ -333,6 +405,14 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
                 raise
         except Exception as e:  # noqa: BLE001
             _LOGGER.error("Force read failed: %s", e)
+
+    def _schedule_read_after_command(self) -> None:
+        """Read once after the last of several quick commands."""
+        if self._command_read_timer:
+            self._command_read_timer()
+        self._command_read_timer = async_call_later(
+            self.hass, READ_AFTER_COMMAND_DELAY, self.force_read
+        )
 
     async def get_shadow(self, *args: Any) -> None:
         """Get shadow non-blocking."""
@@ -395,9 +475,9 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
             )
 
             _LOGGER.debug("Command sent successfully")
-            # Let the device apply the command before reading it back.
+            self._schedule_read_after_command()
+            # Keeps a gap between commands that are sent one after the other.
             await asyncio.sleep(0.5)
-            await self.force_read()
 
         except (RuntimeError, AwsCrtError) as e:
             if "AWS_ERROR_MQTT_NOT_CONNECTED" in str(e):
@@ -409,18 +489,29 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
             _LOGGER.error("Failed to send command: %s", e)
 
     @callback
-    def handle_notify(self, payload: str) -> None:
+    def handle_notify(self, payload: str, topic: str = "") -> None:
         _LOGGER.debug("Handling notify")
         try:
             data = shadow_payload_to_data(payload)
             if data is not None:
                 _LOGGER.debug("Message received: %s", data)
-                self.hass.loop.call_soon_threadsafe(self.async_set_updated_data, data)
+                if topic.endswith("/shadow/update/accepted"):
+                    _LOGGER.debug("State written by the appliance")
+                    handler = self._handle_appliance_message
+                else:
+                    handler = self.async_set_updated_data
+                self.hass.loop.call_soon_threadsafe(handler, data)
         except Exception as e:  # noqa: BLE001
             _LOGGER.error("Error handling notify: %s", e)
 
     @property
     def is_connected(self) -> bool:
+        """Whether the values can be trusted, False once the appliance is silent."""
+        return self._is_connected and self.appliance_answers is not False
+
+    @property
+    def is_cloud_connected(self) -> bool:
+        """Whether our own connection to the cloud is up."""
         return self._is_connected
 
     async def kill(self) -> None:
@@ -439,3 +530,6 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
         if self._update_timer_task:
             self._update_timer_task()
             self._update_timer_task = None
+        if self._command_read_timer:
+            self._command_read_timer()
+            self._command_read_timer = None

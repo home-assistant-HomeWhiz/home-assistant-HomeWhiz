@@ -1346,6 +1346,9 @@
       }
     },
     "binary_sensor": {
+      "appliance_connection": {
+        "name": "Geräteverbindung"
+      },
       "remote_control": {
         "name": "Fernbedienung"
       },
