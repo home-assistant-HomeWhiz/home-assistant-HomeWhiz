@@ -1105,6 +1105,9 @@
       },
       "dryer_message_anti_creasing_finished": {
         "name": "Ochrona przeciw zagnieceniom zakończona"
+      },
+      "fridge_door": {
+        "name": "Drzwi chłodziarki"
       }
     },
     "climate": {

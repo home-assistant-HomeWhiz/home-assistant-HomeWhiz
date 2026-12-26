@@ -2,7 +2,9 @@ import abc
 import logging
 from abc import ABC
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
@@ -100,3 +102,12 @@ appliance_type_by_code = defaultdict(
         31: "TEA_COFFEE_MACHINE",
     },
 )
+
+REFRIGERATOR_TYPE = 2
+
+
+def is_refrigerator(appliance_info: Mapping[str, Any] | None) -> bool:
+    return (
+        appliance_info is not None
+        and appliance_info.get("applianceType") == REFRIGERATOR_TYPE
+    )
