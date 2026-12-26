@@ -175,10 +175,9 @@ def test_energy_entity_reports_energy_device_class_and_kwh_unit() -> None:
 
 
 def test_energy_entity_translation_key_is_none() -> None:
-    """No translation entry exists for the generated "..._total" key, and
-    scripts/generate_translations.py would drop a manual one on its next
-    run - translation_key must be overridden to None so HA falls back to
-    the device class name instead of showing the raw, untranslated key."""
+    """No translation entry exists for the generated "..._total" key, so
+    translation_key must be overridden to None. HA then falls back to the
+    device class name instead of showing the raw, untranslated key."""
     entity = _energy_entity()
 
     assert entity.translation_key is None
