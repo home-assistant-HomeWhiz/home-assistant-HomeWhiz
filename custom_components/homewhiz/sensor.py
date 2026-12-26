@@ -165,10 +165,9 @@ class HomeWhizEnergyEntity(HomeWhizEntity, RestoreSensor):
     @property
     def translation_key(self) -> str | None:  # type: ignore[override]
         """No translation entry exists for the "..._total" key this entity
-        generates (see HomeWhizEntity.translation_key), and
-        scripts/generate_translations.py would drop a manually-added entry
-        on its next run anyway. Return None so HA falls back to the
-        device class name instead of the raw, untranslated key."""
+        generates (see HomeWhizEntity.translation_key). Return None so HA
+        falls back to the device class name instead of the raw, untranslated
+        key."""
         return None
 
     @staticmethod
