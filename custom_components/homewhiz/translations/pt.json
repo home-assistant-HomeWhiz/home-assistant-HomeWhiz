@@ -1,4 +1,56 @@
 {
+  "config": {
+    "abort": {
+      "already_configured": "O dispositivo já está configurado",
+      "already_in_progress": "A configuração já está em curso",
+      "no_devices_found": "Nenhum dispositivo encontrado na rede",
+      "no_cloud_devices_found": "Nenhum dos dispositivos desta conta pode ser configurado através da nuvem. Volte atrás e use a opção Bluetooth."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Pretende configurar {name}?"
+      },
+      "user": {
+        "description": "Selecione um tipo de ligação",
+        "menu_options": {
+          "select_bluetooth_device": "Bluetooth",
+          "provide_cloud_credentials": "Nuvem"
+        }
+      },
+      "select_bluetooth_device": {
+        "description": "Escolha um dispositivo para configurar",
+        "data": {
+          "address": "Dispositivo"
+        }
+      },
+      "bluetooth_connect": {
+        "description": "Introduza as credenciais HomeWhiz",
+        "data": {
+          "username": "Nome de utilizador",
+          "password": "Palavra-passe"
+        }
+      },
+      "provide_cloud_credentials": {
+        "description": "Introduza as credenciais HomeWhiz",
+        "data": {
+          "username": "Nome de utilizador",
+          "password": "Palavra-passe"
+        }
+      },
+      "select_cloud_device": {
+        "description": "Escolha um dispositivo para configurar",
+        "data": {
+          "id": "Dispositivo"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Autenticação inválida",
+      "no_configuration": "A HomeWhiz ainda não publicou uma configuração para este aparelho. A integração não consegue resolver isto; contacte o suporte da HomeWhiz/Beko.",
+      "unknown": "Erro inesperado. Consulte as entradas da HomeWhiz no registo do Home Assistant para mais detalhes."
+    }
+  },
   "entity": {
     "select": {
       "state": {
@@ -9,6 +61,7 @@
           "device_state_running": "Execução",
           "device_state_paused": "Pausa",
           "device_state_time_delay_active": "Atraso de incio",
+          "device_state_time_delay_paused": "Início diferido em pausa",
           "device_state_cancelling": "A Cancelar",
           "device_state_door_open": "A porta está aberta!",
           "device_state_settings": "Definições"
@@ -46,7 +99,16 @@
           "program_dark_wash": "Lavagem às escuras",
           "program_outdoor": "Ao ar livre",
           "program_drum_clean_plus": "Limpar tambor +",
-          "program_steam_refresh": "Atualização do vapor"
+          "program_steam_refresh": "Atualização do vapor",
+          "program_duvet_downwear": "Edredão/Roupa de penas",
+          "program_hygiene_plus": "Higiene+",
+          "program_steam_therapy": "SteamTherapy",
+          "program_auto_program": "Auto",
+          "program_cold_wash": "Lavagem a frio",
+          "program_darkwash_jeans": "Escuro (Jeans)",
+          "program_mini": "Express",
+          "program_cotton": "Lavagem intensa",
+          "program_cool_clean": "Cool Clean"
         }
       },
       "washer_temperature": {
@@ -57,7 +119,9 @@
           "temperature_30": "30 °C",
           "temperature_40": "40 °C",
           "60c": "60c",
-          "90c": "90c"
+          "90c": "90c",
+          "temperature_60": "60 °C",
+          "temperature_90": "90 °C"
         }
       },
       "washer_spin": {
@@ -71,6 +135,7 @@
           "spin_rinse_hold": "Enxague preso",
           "spin_600": "600",
           "spin_800": "800",
+          "spin_1000": "1000 rpm",
           "spin_1200": "1200",
           "spin_1400": "1400",
           "1400rpm": "1400RPM"
@@ -210,6 +275,48 @@
       "dishwasher_liquid_detergent_low": {
         "name": "Nível de detergente baixo!"
       },
+      "settings_hob2hood": {
+        "name": "Definição HobToHood"
+      },
+      "settings_keylocked": {
+        "name": "Bloqueio de teclas"
+      },
+      "zone_1_program": {
+        "name": "Programa da zona 1"
+      },
+      "zone_1_hob_predefined_program": {
+        "name": "Programa predefinido da zona 1"
+      },
+      "zone_1_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 1"
+      },
+      "zone_2_program": {
+        "name": "Programa da zona 2"
+      },
+      "zone_2_hob_predefined_program": {
+        "name": "Programa predefinido da zona 2"
+      },
+      "zone_2_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 2"
+      },
+      "zone_3_program": {
+        "name": "Programa da zona 3"
+      },
+      "zone_3_hob_predefined_program": {
+        "name": "Programa predefinido da zona 3"
+      },
+      "zone_3_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 3"
+      },
+      "zone_4_program": {
+        "name": "Programa da zona 4"
+      },
+      "zone_4_hob_predefined_program": {
+        "name": "Programa predefinido da zona 4"
+      },
+      "zone_4_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 4"
+      },
       "dishwasher_program": {
         "name": "Programa",
         "state": {
@@ -282,6 +389,277 @@
           "left_right_vane_control_right": "Direito",
           "left_right_vane_control_auto": "Automático"
         }
+      },
+      "dryer_program": {
+        "name": "Programa",
+        "state": {
+          "program_cottons": "Algodão",
+          "program_cottons_eco": "Algodão Eco",
+          "program_synthetics": "Sintéticos",
+          "program_mix": "Mistura",
+          "program_woolprotect": "Lã",
+          "program_night": "Programa noturno",
+          "program_drying_rack_timer_programmes": "Cesto de secagem/Temporizador",
+          "program_jeans": "Ganga",
+          "program_outdoor_sports": "Exterior/Desporto",
+          "program_duvet_downwear": "Edredão/Roupa de penas",
+          "program_gentlecare": "Cuidado suave",
+          "program_xpress_super_short": "Xpress super curto",
+          "program_hygienic_drying": "Secagem higiénica",
+          "program_hygienic_refresh": "Refrescar higiénico",
+          "program_bedding": "Roupa de cama",
+          "program_lingerie": "Lingerie",
+          "program_towel": "Toalha",
+          "program_fashion": "Moda",
+          "program_ready_to_wear": "Pronto a vestir (camisas)",
+          "program_refresh": "Refrescar"
+        }
+      },
+      "dryer_drying_level": {
+        "name": "Nível de secagem",
+        "state": {
+          "drying_level_iron_dry": "Seco para passar a ferro",
+          "drying_level_cupboard_dry": "Seco para arrumar",
+          "drying_level_plus": "Seco para arrumar+",
+          "drying_level_extra_dry": "Extra seco"
+        }
+      },
+      "dryer_anti_creasing": {
+        "name": "Antirrugas",
+        "state": {
+          "0": "Desligado",
+          "30": "30 min",
+          "60": "60 min",
+          "120": "120 min"
+        }
+      },
+      "dryer_duration": {
+        "name": "Duração",
+        "state": {
+          "10": "10 min",
+          "20": "20 min",
+          "30": "30 min",
+          "40": "40 min",
+          "50": "50 min",
+          "60": "60 min",
+          "70": "70 min",
+          "80": "80 min",
+          "90": "90 min",
+          "100": "100 min",
+          "110": "110 min",
+          "120": "120 min",
+          "130": "130 min",
+          "140": "140 min",
+          "150": "150 min",
+          "160": "160 min"
+        }
+      },
+      "setting_volume": {
+        "name": "Volume",
+        "state": {
+          "volume_close": "Desligado",
+          "volume_on": "Ligado"
+        }
+      },
+      "fridge_cooler_temperature": {
+        "name": "Temperatura do frigorífico",
+        "state": {
+          "1c": "1 °C",
+          "2c": "2 °C",
+          "3c": "3 °C",
+          "4c": "4 °C",
+          "5c": "5 °C",
+          "6c": "6 °C",
+          "7c": "7 °C",
+          "8c": "8 °C",
+          "33f": "33 °F",
+          "34f": "34 °F",
+          "35f": "35 °F",
+          "36f": "36 °F",
+          "37f": "37 °F",
+          "38f": "38 °F",
+          "39f": "39 °F",
+          "40f": "40 °F",
+          "41f": "41 °F",
+          "42f": "42 °F",
+          "43f": "43 °F",
+          "44f": "44 °F",
+          "45f": "45 °F",
+          "46f": "46 °F"
+        }
+      },
+      "fridge_freezer_temperature": {
+        "name": "Temperatura do congelador"
+      },
+      "fridge_degree_dimension": {
+        "name": "Unidade de temperatura",
+        "state": {
+          "degree_dimension_celcius": "Celsius (°C)",
+          "degree_dimension_fahrenheit": "Fahrenheit (°F)"
+        }
+      },
+      "fridge_freezer_joker_mode": {
+        "name": "Modo do compartimento do congelador",
+        "state": {
+          "freezer_joker_mode_freezer": "Congelador",
+          "freezer_joker_mode_cooler": "Frigorífico"
+        }
+      },
+      "fridge_freezer_joker_temperature": {
+        "name": "Temperatura do compartimento do congelador",
+        "state": {
+          "1c": "1 °C",
+          "2c": "2 °C",
+          "3c": "3 °C",
+          "4c": "4 °C",
+          "5c": "5 °C",
+          "6c": "6 °C",
+          "7c": "7 °C",
+          "8c": "8 °C"
+        }
+      },
+      "settings_door_alarm_time": {
+        "name": "Tempo do alarme da porta",
+        "state": {
+          "one_min": "1 min",
+          "one_and_half_min": "1,5 min",
+          "two_min": "2 min",
+          "three_min": "3 min",
+          "four_min": "4 min",
+          "five_min": "5 min"
+        }
+      },
+      "fridge_vacation_mode": {
+        "name": "Modo de férias",
+        "state": {
+          "vacation_mode_passive": "Desligado",
+          "vacation_mode_active": "Ligado"
+        }
+      },
+      "fridge_eco_fuzzy": {
+        "name": "Eco Fuzzy",
+        "state": {
+          "eco_fuzzy_passive": "Desligado",
+          "eco_fuzzy_active": "Ligado"
+        }
+      },
+      "fridge_freezer_convertible_mode": {
+        "name": "Modo do compartimento convertível",
+        "state": {
+          "freezer_convertible_mode_freezer": "Congelador",
+          "freezer_convertible_mode_cooler": "Frigorífico",
+          "freezer_convertible_mode_off": "Desligado"
+        }
+      },
+      "fridge_freezer_convertible_temperature": {
+        "name": "Temperatura do compartimento convertível",
+        "state": {
+          "1c": "1 °C",
+          "2c": "2 °C",
+          "3c": "3 °C",
+          "4c": "4 °C",
+          "5c": "5 °C",
+          "6c": "6 °C",
+          "7c": "7 °C",
+          "8c": "8 °C",
+          "33f": "33 °F",
+          "34f": "34 °F",
+          "35f": "35 °F",
+          "36f": "36 °F",
+          "37f": "37 °F",
+          "38f": "38 °F",
+          "39f": "39 °F",
+          "40f": "40 °F",
+          "41f": "41 °F",
+          "42f": "42 °F",
+          "43f": "43 °F",
+          "44f": "44 °F",
+          "45f": "45 °F",
+          "46f": "46 °F"
+        }
+      },
+      "settings_handle_light": {
+        "name": "Luz da pega",
+        "state": {
+          "handle_light_passive": "Desligado",
+          "handle_light_active": "Ligado"
+        }
+      },
+      "hood_aircleaning": {
+        "name": "Modo de purificação do ar",
+        "state": {
+          "hood_mode_normal": "Normal",
+          "hood_mode_air_cleaning": "Purificação do ar"
+        }
+      },
+      "hood_fan_level": {
+        "name": "Nível do ventilador",
+        "state": {
+          "hood_fan_level_off": "Desligado",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      "hood_lamp": {
+        "name": "Luz",
+        "state": {
+          "hood_lamp_off": "Desligado",
+          "dim_level_2": "Nível 2"
+        }
+      },
+      "oven_flexi": {
+        "name": "Flexi",
+        "state": {
+          "no_flexi": "Desligado",
+          "flexi_level_one": "Nível 1",
+          "flexi_level_two": "Nível 2"
+        }
+      },
+      "dryer_steam_mode_level": {
+        "name": "Nível do modo de vapor",
+        "state": {
+          "steam_mode_level_1": "Baixo",
+          "steam_mode_level_2": "Médio",
+          "steam_mode_level_3": "Alto"
+        }
+      },
+      "dryer_washing_spin": {
+        "name": "Centrifugação da lavagem"
+      },
+      "fridge_ice_source": {
+        "name": "Origem do gelo"
+      },
+      "oven_suggestion": {
+        "name": "Sugestão"
+      },
+      "settings_detergent_dosing_amount": {
+        "name": "Quantidade de detergente"
+      },
+      "settings_detergent_dosing_quantity": {
+        "name": "Dose de detergente"
+      },
+      "settings_language": {
+        "name": "Idioma"
+      },
+      "settings_softener_dosing_amount": {
+        "name": "Quantidade de amaciador"
+      },
+      "settings_softener_dosing_quantity": {
+        "name": "Dose de amaciador"
+      },
+      "washer_dirt_level": {
+        "name": "Nível de sujidade"
+      },
+      "washer_dirt_type": {
+        "name": "Tipo de nódoa"
+      },
+      "washer_extra_rinsing": {
+        "name": "Enxaguamento extra"
+      },
+      "washer_liquid_detergent_dosing": {
+        "name": "Tipo de detergente"
       }
     },
     "sensor": {
@@ -293,6 +671,7 @@
           "device_state_running": "funcionando",
           "device_state_paused": "Pausa",
           "device_state_time_delay_active": "Atraso de tempo ativo",
+          "device_state_time_delay_paused": "Início diferido em pausa",
           "device_state_cancelling": "Cancelamento",
           "device_state_door_open": "A porta está aberta!",
           "device_state_settings": "Definições"
@@ -330,7 +709,16 @@
           "program_dark_wash": "Lavagem às escuras",
           "program_outdoor": "Ao ar livre",
           "program_drum_clean_plus": "Limpar Tambor+",
-          "program_steam_refresh": "Atualização do vapor"
+          "program_steam_refresh": "Atualização do vapor",
+          "program_duvet_downwear": "Edredão/Roupa de penas",
+          "program_hygiene_plus": "Higiene+",
+          "program_steam_therapy": "SteamTherapy",
+          "program_auto_program": "Auto",
+          "program_cold_wash": "Lavagem a frio",
+          "program_darkwash_jeans": "Escuro (Jeans)",
+          "program_mini": "Express",
+          "program_cotton": "Lavagem intensa",
+          "program_cool_clean": "Cool Clean"
         }
       },
       "washer_temperature": {
@@ -341,7 +729,9 @@
           "temperature_30": "30 °C",
           "temperature_40": "40 °C",
           "60c": "60C",
-          "90c": "90C"
+          "90c": "90C",
+          "temperature_60": "60 °C",
+          "temperature_90": "90 °C"
         }
       },
       "washer_spin": {
@@ -355,6 +745,7 @@
           "spin_rinse_hold": "Enxague preso",
           "spin_600": "600",
           "spin_800": "800",
+          "spin_1000": "1000 rpm",
           "spin_1200": "1200",
           "spin_1400": "1400",
           "1400rpm": "1400RPM"
@@ -435,11 +826,32 @@
           "dishwasher_message_program_started": "Programa iniciado",
           "dishwasher_message_washing": "Lavagem",
           "dishwasher_message_rinsing": "Enxaguamento",
-          "dishwasher_message_drying": "Secagem"
+          "dishwasher_message_drying": "Secagem",
+          "dryer_message_program_finished": "Programa concluído",
+          "dryer_message_hello": "Olá",
+          "dryer_message_closing": "A desligar",
+          "dryer_message_program_started": "Programa iniciado",
+          "dryer_message_drying": "Secagem",
+          "dryer_message_time_delay_active": "Início diferido ativo",
+          "dryer_message_paused": "Em pausa",
+          "dryer_message_cooling": "A arrefecer",
+          "dryer_message_refreshing": "A refrescar",
+          "dryer_message_anti_creasing": "Antirrugas ativo",
+          "dryer_message_drum_empty": "Tambor vazio",
+          "washer_substate_time_delay_paused": "Início diferido em pausa"
         }
       },
       "washer_delay": {
         "name": "Programa fim de tempo"
+      },
+      "delay_start": {
+        "name": "Início diferido"
+      },
+      "delay_start_time": {
+        "name": "Hora de início diferido"
+      },
+      "delay_end_time": {
+        "name": "Hora de fim diferido"
       },
       "washer_duration": {
         "name": "Duração"
@@ -485,6 +897,65 @@
       },
       "washer_anticrease": {
         "name": "AntiCrease"
+      },
+      "dryer_program": {
+        "name": "Programa",
+        "state": {
+          "program_cottons": "Algodão",
+          "program_cottons_eco": "Algodão Eco",
+          "program_synthetics": "Sintéticos",
+          "program_mix": "Mistura",
+          "program_woolprotect": "Lã",
+          "program_night": "Programa noturno",
+          "program_drying_rack_timer_programmes": "Cesto de secagem/Temporizador",
+          "program_jeans": "Ganga",
+          "program_outdoor_sports": "Exterior/Desporto",
+          "program_duvet_downwear": "Edredão/Roupa de penas",
+          "program_gentlecare": "Cuidado suave",
+          "program_xpress_super_short": "Xpress super curto",
+          "program_hygienic_drying": "Secagem higiénica",
+          "program_hygienic_refresh": "Refrescar higiénico",
+          "program_bedding": "Roupa de cama",
+          "program_lingerie": "Lingerie",
+          "program_towel": "Toalha",
+          "program_fashion": "Moda",
+          "program_ready_to_wear": "Pronto a vestir (camisas)",
+          "program_refresh": "Refrescar"
+        }
+      },
+      "dryer_drying_level": {
+        "name": "Nível de secagem",
+        "state": {
+          "drying_level_iron_dry": "Seco para passar a ferro",
+          "drying_level_cupboard_dry": "Seco para arrumar",
+          "drying_level_plus": "Seco para arrumar+",
+          "drying_level_extra_dry": "Extra seco"
+        }
+      },
+      "dryer_anti_creasing": {
+        "name": "Antirrugas",
+        "state": {
+          "0": "Desligado",
+          "30": "30 min",
+          "60": "60 min",
+          "120": "120 min"
+        }
+      },
+      "dryer_duration": {
+        "name": "Duração"
+      },
+      "dryer_lowtemp_mode": {
+        "name": "Modo de baixa temperatura"
+      },
+      "variable_duration": {
+        "name": "Duração"
+      },
+      "setting_volume": {
+        "name": "Volume",
+        "state": {
+          "volume_close": "Desligado",
+          "volume_on": "Ligado"
+        }
       },
       "oven_program": {
         "name": "Programa",
@@ -597,6 +1068,50 @@
       "dishwasher_liquid_detergent_low": {
         "name": "Nível de detergente baixo!"
       },
+      "monitoring_hob2hood": {
+        "name": "Estado HobToHood",
+        "state": {
+          "paired_with_hob": "Emparelhado com a placa",
+          "hob_connected_via_ble": "Placa ligada por Bluetooth",
+          "hob2hoodactivated": "HobToHood ativo"
+        }
+      },
+      "zone_1_zone_extended": {
+        "name": "Extensão da zona 1"
+      },
+      "zone_1_cooking_state": {
+        "name": "Estado de cozedura da zona 1"
+      },
+      "zone_1_duration": {
+        "name": "Duração da zona 1"
+      },
+      "zone_2_zone_extended": {
+        "name": "Extensão da zona 2"
+      },
+      "zone_2_cooking_state": {
+        "name": "Estado de cozedura da zona 2"
+      },
+      "zone_2_duration": {
+        "name": "Duração da zona 2"
+      },
+      "zone_3_zone_extended": {
+        "name": "Extensão da zona 3"
+      },
+      "zone_3_cooking_state": {
+        "name": "Estado de cozedura da zona 3"
+      },
+      "zone_3_duration": {
+        "name": "Duração da zona 3"
+      },
+      "zone_4_zone_extended": {
+        "name": "Extensão da zona 4"
+      },
+      "zone_4_cooking_state": {
+        "name": "Estado de cozedura da zona 4"
+      },
+      "zone_4_duration": {
+        "name": "Duração da zona 4"
+      },
       "dishwasher_traywash": {
         "name": "Lavagem da bandeja"
       },
@@ -708,11 +1223,297 @@
       },
       "air_conditioner_auto_switch_on": {
         "name": "Ligar automaticamente"
+      },
+      "fridge_cooler_temperature": {
+        "name": "Temperatura do frigorífico",
+        "state": {
+          "1c": "1 °C",
+          "2c": "2 °C",
+          "3c": "3 °C",
+          "4c": "4 °C",
+          "5c": "5 °C",
+          "6c": "6 °C",
+          "7c": "7 °C",
+          "8c": "8 °C",
+          "33f": "33 °F",
+          "34f": "34 °F",
+          "35f": "35 °F",
+          "36f": "36 °F",
+          "37f": "37 °F",
+          "38f": "38 °F",
+          "39f": "39 °F",
+          "40f": "40 °F",
+          "41f": "41 °F",
+          "42f": "42 °F",
+          "43f": "43 °F",
+          "44f": "44 °F",
+          "45f": "45 °F",
+          "46f": "46 °F"
+        }
+      },
+      "fridge_freezer_temperature": {
+        "name": "Temperatura do congelador"
+      },
+      "fridge_degree_dimension": {
+        "name": "Unidade de temperatura",
+        "state": {
+          "degree_dimension_celcius": "Celsius (°C)",
+          "degree_dimension_fahrenheit": "Fahrenheit (°F)"
+        }
+      },
+      "fridge_freezer_joker_mode": {
+        "name": "Modo do compartimento do congelador",
+        "state": {
+          "freezer_joker_mode_freezer": "Congelador",
+          "freezer_joker_mode_cooler": "Frigorífico"
+        }
+      },
+      "fridge_freezer_joker_temperature": {
+        "name": "Temperatura do compartimento do congelador",
+        "state": {
+          "1c": "1 °C",
+          "2c": "2 °C",
+          "3c": "3 °C",
+          "4c": "4 °C",
+          "5c": "5 °C",
+          "6c": "6 °C",
+          "7c": "7 °C",
+          "8c": "8 °C"
+        }
+      },
+      "settings_door_alarm_time": {
+        "name": "Tempo do alarme da porta",
+        "state": {
+          "one_min": "1 min",
+          "one_and_half_min": "1,5 min",
+          "two_min": "2 min",
+          "three_min": "3 min",
+          "four_min": "4 min",
+          "five_min": "5 min"
+        }
+      },
+      "fridge_vacation_mode": {
+        "name": "Modo de férias",
+        "state": {
+          "vacation_mode_passive": "Desligado",
+          "vacation_mode_active": "Ligado"
+        }
+      },
+      "fridge_eco_fuzzy": {
+        "name": "Eco Fuzzy",
+        "state": {
+          "eco_fuzzy_passive": "Desligado",
+          "eco_fuzzy_active": "Ligado"
+        }
+      },
+      "fridge_freezer_convertible_mode": {
+        "name": "Modo do compartimento convertível",
+        "state": {
+          "freezer_convertible_mode_freezer": "Congelador",
+          "freezer_convertible_mode_cooler": "Frigorífico",
+          "freezer_convertible_mode_off": "Desligado"
+        }
+      },
+      "fridge_freezer_convertible_temperature": {
+        "name": "Temperatura do compartimento convertível",
+        "state": {
+          "1c": "1 °C",
+          "2c": "2 °C",
+          "3c": "3 °C",
+          "4c": "4 °C",
+          "5c": "5 °C",
+          "6c": "6 °C",
+          "7c": "7 °C",
+          "8c": "8 °C",
+          "33f": "33 °F",
+          "34f": "34 °F",
+          "35f": "35 °F",
+          "36f": "36 °F",
+          "37f": "37 °F",
+          "38f": "38 °F",
+          "39f": "39 °F",
+          "40f": "40 °F",
+          "41f": "41 °F",
+          "42f": "42 °F",
+          "43f": "43 °F",
+          "44f": "44 °F",
+          "45f": "45 °F",
+          "46f": "46 °F"
+        }
+      },
+      "settings_handle_light": {
+        "name": "Luz da pega",
+        "state": {
+          "handle_light_passive": "Desligado",
+          "handle_light_active": "Ligado"
+        }
+      },
+      "hood_aircleaning": {
+        "name": "Modo de purificação do ar",
+        "state": {
+          "hood_mode_normal": "Normal",
+          "hood_mode_air_cleaning": "Purificação do ar"
+        }
+      },
+      "hood_fan_level": {
+        "name": "Nível do ventilador",
+        "state": {
+          "hood_fan_level_off": "Desligado",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      "hood_lamp": {
+        "name": "Luz",
+        "state": {
+          "hood_lamp_off": "Desligado",
+          "dim_level_2": "Nível 2"
+        }
+      },
+      "oven_flexi": {
+        "name": "Flexi",
+        "state": {
+          "no_flexi": "Desligado",
+          "flexi_level_one": "Nível 1",
+          "flexi_level_two": "Nível 2"
+        }
+      },
+      "monitoring_hood_filter_dirt_level_percentage": {
+        "name": "Nível de sujidade do filtro"
+      },
+      "dishwasher_variable_delay": {
+        "name": "Hora de fim do programa"
+      },
+      "dryer_steam_mode_level": {
+        "name": "Nível do modo de vapor",
+        "state": {
+          "steam_mode_level_1": "Baixo",
+          "steam_mode_level_2": "Médio",
+          "steam_mode_level_3": "Alto"
+        }
+      },
+      "dryer_washing_spin": {
+        "name": "Centrifugação da lavagem"
+      },
+      "fridge_ice_source": {
+        "name": "Origem do gelo"
+      },
+      "monitoring_awaiting_input": {
+        "name": "A aguardar ação"
+      },
+      "monitoring_cook_more_status": {
+        "name": "Estado de Cook More"
+      },
+      "oven_suggestion": {
+        "name": "Sugestão"
+      },
+      "settings_detergent_dosing_amount": {
+        "name": "Quantidade de detergente"
+      },
+      "settings_detergent_dosing_quantity": {
+        "name": "Dose de detergente"
+      },
+      "settings_hob2hood": {
+        "name": "Definição HobToHood"
+      },
+      "settings_keylocked": {
+        "name": "Bloqueio de teclas"
+      },
+      "settings_language": {
+        "name": "Idioma"
+      },
+      "settings_softener_dosing_amount": {
+        "name": "Quantidade de amaciador"
+      },
+      "settings_softener_dosing_quantity": {
+        "name": "Dose de amaciador"
+      },
+      "washer_dirt_level": {
+        "name": "Nível de sujidade"
+      },
+      "washer_dirt_type": {
+        "name": "Tipo de nódoa"
+      },
+      "washer_extra_rinsing": {
+        "name": "Enxaguamento extra"
+      },
+      "washer_liquid_detergent_dosing": {
+        "name": "Tipo de detergente"
+      },
+      "zone_1_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 1"
+      },
+      "zone_1_hob_predefined_program": {
+        "name": "Programa predefinido da zona 1"
+      },
+      "zone_1_program": {
+        "name": "Programa da zona 1"
+      },
+      "zone_2_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 2"
+      },
+      "zone_2_hob_predefined_program": {
+        "name": "Programa predefinido da zona 2"
+      },
+      "zone_2_program": {
+        "name": "Programa da zona 2"
+      },
+      "zone_3_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 3"
+      },
+      "zone_3_hob_predefined_program": {
+        "name": "Programa predefinido da zona 3"
+      },
+      "zone_3_program": {
+        "name": "Programa da zona 3"
+      },
+      "zone_4_hob_heater_level": {
+        "name": "Nível de aquecimento da zona 4"
+      },
+      "zone_4_hob_predefined_program": {
+        "name": "Programa predefinido da zona 4"
+      },
+      "zone_4_program": {
+        "name": "Programa da zona 4"
+      }
+    },
+    "number": {
+      "delay_start_set": {
+        "name": "Início diferido"
       }
     },
     "binary_sensor": {
       "remote_control": {
         "name": "Comando à distância"
+      },
+      "dryer_warning_door_is_open": {
+        "name": "A porta está aberta"
+      },
+      "dryer_warning_tankfull": {
+        "name": "Depósito de água cheio"
+      },
+      "dryer_warning_check_the_filter": {
+        "name": "Verifique o filtro"
+      },
+      "dryer_warning_check_the_condenser_filter": {
+        "name": "Verifique o filtro do condensador"
+      },
+      "dryer_warning_drum_empty": {
+        "name": "Tambor vazio"
+      },
+      "dryer_message_child_lock": {
+        "name": "Bloqueio para crianças ativo"
+      },
+      "dryer_message_end_program": {
+        "name": "Programa concluído"
+      },
+      "dryer_message_anti_creasing": {
+        "name": "Antirrugas ativo"
+      },
+      "dryer_message_anti_creasing_finished": {
+        "name": "Antirrugas terminado"
       },
       "washer_warning_door_is_open": {
         "name": "A porta está aberta."
@@ -752,14 +1553,97 @@
       },
       "dishwasher_liquid_detergent_low": {
         "name": "Nível de detergente baixo!"
+      },
+      "zone_1_hob_hot": {
+        "name": "Superfície quente na zona 1"
+      },
+      "zone_1_hob_pan_info": {
+        "name": "Deteção de recipiente na zona 1"
+      },
+      "zone_2_hob_hot": {
+        "name": "Superfície quente na zona 2"
+      },
+      "zone_2_hob_pan_info": {
+        "name": "Deteção de recipiente na zona 2"
+      },
+      "zone_3_hob_hot": {
+        "name": "Superfície quente na zona 3"
+      },
+      "zone_3_hob_pan_info": {
+        "name": "Deteção de recipiente na zona 3"
+      },
+      "zone_4_hob_hot": {
+        "name": "Superfície quente na zona 4"
+      },
+      "zone_4_hob_pan_info": {
+        "name": "Deteção de recipiente na zona 4"
+      },
+      "fridge_warning_door_is_open": {
+        "name": "A porta está aberta"
+      },
+      "fridge_warning_high_temperature": {
+        "name": "Temperatura alta"
+      },
+      "washer_warning_low_detergent": {
+        "name": "Pouco detergente"
+      },
+      "washer_warning_low_softener": {
+        "name": "Pouco amaciador"
+      },
+      "hood_filter_full": {
+        "name": "Filtro cheio"
+      },
+      "oven_warning_probe_is_detached": {
+        "name": "Sonda desligada"
+      },
+      "oven_warning_pyro_cleaning": {
+        "name": "Limpeza pirolítica"
+      },
+      "washer_warning_liquid_detergent_pumping": {
+        "name": "Detergente a ser bombeado"
+      },
+      "washer_warning_no_liquid_detergent": {
+        "name": "Adicione detergente líquido"
+      },
+      "washer_warning_no_powder_detergent": {
+        "name": "Selecione detergente em pó"
+      },
+      "washer_warning_no_softener": {
+        "name": "Adicione amaciador"
+      },
+      "washer_warning_pop_up": {
+        "name": "O programa não pode iniciar/parou"
       }
     },
     "climate": {
       "ac": {
+        "state_attributes": {
+          "fan_mode": {
+            "name": "Velocidade do ventilador",
+            "state": {
+              "wind_strength_auto": "Auto",
+              "wind_strength_low": "Baixo",
+              "wind_strength_mid": "Médio",
+              "wind_strength_high": "Alto",
+              "2": "1",
+              "3": "2",
+              "4": "3",
+              "5": "4",
+              "6": "5",
+              "wind_strength_chaos_swing": "Oscilação aleatória"
+            }
+          }
+        },
         "name": "Ac"
       }
     },
     "switch": {
+      "device_power": {
+        "name": "Alimentação"
+      },
+      "dryer_lowtemp_mode": {
+        "name": "Modo de baixa temperatura"
+      },
       "washer_prewash": {
         "name": "Pré-lavagem"
       },
@@ -799,6 +1683,18 @@
       "dishwasher_fastplus": {
         "name": "Lava-louças fastplus"
       },
+      "zone_1_hob_flexi": {
+        "name": "FlexiZone da zona 1"
+      },
+      "zone_2_hob_flexi": {
+        "name": "FlexiZone da zona 2"
+      },
+      "zone_3_hob_flexi": {
+        "name": "FlexiZone da zona 3"
+      },
+      "zone_4_hob_flexi": {
+        "name": "FlexiZone da zona 4"
+      },
       "dishwasher_steamgloss": {
         "name": "Steamgloss"
       },
@@ -819,6 +1715,80 @@
       },
       "dishwasher_deepwash": {
         "name": "Lavagem Profunda"
+      },
+      "fridge_quick_cool": {
+        "name": "Arrefecimento rápido"
+      },
+      "fridge_a_cool": {
+        "name": "A-Cool"
+      },
+      "fridge_quick_freeze": {
+        "name": "Congelação rápida"
+      },
+      "washer_fast_plus": {
+        "name": "Fast+"
+      },
+      "washer_heavy": {
+        "name": "Intensivo"
+      },
+      "washer_softener_dosage": {
+        "name": "Dosagem automática de amaciador"
+      },
+      "washer_liquid_detergent": {
+        "name": "Dosagem automática de detergente"
+      },
+      "dishwasher_extra_shiny": {
+        "name": "Brilho extra"
+      },
+      "dishwasher_fastwash": {
+        "name": "Lavagem rápida"
+      },
+      "dishwasher_filter_self_cleaning": {
+        "name": "Autolimpeza do filtro"
+      },
+      "dishwasher_strong_wash": {
+        "name": "Lavagem forte"
+      },
+      "dishwasher_tablet": {
+        "name": "Pastilha"
+      },
+      "dryer_fast_mode": {
+        "name": "Modo rápido"
+      },
+      "dryer_steam_mode_onoff": {
+        "name": "Modo de vapor"
+      },
+      "fridge_ice_machine": {
+        "name": "Máquina de gelo"
+      },
+      "washer_anti_crease": {
+        "name": "Antirrugas remoto"
+      },
+      "washer_extra_rinse": {
+        "name": "Enxaguamento extra"
+      },
+      "washer_extra_water": {
+        "name": "Água extra"
+      },
+      "washer_fast": {
+        "name": "Rápido"
+      },
+      "washer_hidden_extra_water": {
+        "name": "Água extra"
+      },
+      "washer_silent_mode": {
+        "name": "Modo silencioso"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Homewhiz",
+        "description": "Permite a configuração avançada da integração.",
+        "data": {
+          "bt_reconnect_interval": "Intervalo para voltar a ligar o Bluetooth (em horas)"
+        }
       }
     }
   }
