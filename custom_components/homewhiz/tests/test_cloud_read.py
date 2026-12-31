@@ -257,3 +257,13 @@ def test_connectivity_sensor_has_a_name(language: str) -> None:
 
 def test_bluetooth_appliance_gets_no_connectivity_sensor() -> None:
     assert _setup(Mock(spec=HomewhizBluetoothUpdateCoordinator)) == []
+
+
+def test_command_is_sent_at_most_once() -> None:
+    """The broker must not repeat a command that the appliance has carried out."""
+    coordinator = _coordinator()
+    with patch("custom_components.homewhiz.cloud.asyncio.sleep", AsyncMock()):
+        coordinator._schedule_read_after_command = Mock()  # type: ignore[method-assign]
+        asyncio.run(coordinator.send_command(Command(1, 2)))
+    [call] = coordinator._connection.publish.call_args_list
+    assert call.kwargs["qos"] == coordinator._mqtt.QoS.AT_MOST_ONCE

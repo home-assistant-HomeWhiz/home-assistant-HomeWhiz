@@ -465,7 +465,9 @@ class HomewhizCloudUpdateCoordinator(HomewhizCoordinator):
             [publish, _] = self._connection.publish(
                 self._appliance_id + suffix,
                 message,
-                qos=self._mqtt.QoS.AT_LEAST_ONCE,
+                # With AT_LEAST_ONCE the broker can repeat a command for up to an hour,
+                # and the appliance carries the old command out again.
+                qos=self._mqtt.QoS.AT_MOST_ONCE,
             )
 
             _LOGGER.debug("Sending command %s:%s", command.index, command.value)
